@@ -37,6 +37,10 @@
             font-family: 'Inter', sans-serif;
             overflow: hidden;
             background-color: #0D1728;
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            -webkit-tap-highlight-color: transparent;
         }
         .slide-enter {
             animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -52,6 +56,10 @@
             }
         }
         /* Custom Scrollbar for mobile/small screens inside slides */
+        .slide-scroll {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
         .slide-scroll::-webkit-scrollbar {
             width: 5px;
         }
@@ -64,33 +72,33 @@
         }
     </style>
 </head>
-<body class="text-zome-navy antialiased selection:bg-zome-pink selection:text-white h-screen w-screen flex flex-col justify-between">
+<body class="text-zome-navy antialiased selection:bg-zome-pink selection:text-white flex flex-col justify-between overflow-x-hidden">
 
     <!-- Top Navigation / Header Bar -->
-    <header class="w-full bg-zome-navy text-white px-4 sm:px-8 py-3 flex items-center justify-between border-b border-white/10 z-20 shrink-0">
-        <div class="flex flex-col leading-tight">
-            <span class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Renato Leão</span>
-            <span id="header-subtitle" class="text-[11px] font-bold tracking-widest uppercase text-zome-pink mt-0.5">Consultor Imobiliário Prime - <span class="text-white">Zome Portugal</span></span>
+    <header class="w-full bg-zome-navy text-white px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 border-b border-white/10 z-20 shrink-0">
+        <div class="flex flex-col leading-tight min-w-0">
+            <span class="text-base sm:text-xl font-extrabold text-white tracking-tight truncate">Renato Leão</span>
+            <span id="header-subtitle" class="text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest uppercase text-zome-pink mt-0.5 truncate">Consultor Imobiliário Prime - <span class="text-white">Zome Portugal</span></span>
         </div>
 
         <!-- Slide Counter, Language Switcher & Quick Menu -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <!-- Bilingual Toggle (PT / EN) -->
-            <div class="flex items-center bg-zome-dark p-1 rounded-lg border border-white/10 text-xs font-bold">
-                <button id="lang-pt" onclick="setLanguage('pt')" class="px-2.5 py-1 rounded-md bg-zome-pink text-white transition">PT</button>
-                <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">EN</button>
+            <div class="flex items-center bg-zome-dark p-0.5 sm:p-1 rounded-lg border border-white/10 text-[11px] sm:text-xs font-bold">
+                <button id="lang-pt" onclick="setLanguage('pt')" class="px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-md bg-zome-pink text-white transition min-h-[32px]">PT</button>
+                <button id="lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-md text-slate-400 hover:text-white transition min-h-[32px]">EN</button>
             </div>
 
-            <button onclick="toggleOverview()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-2" title="Ver todos os slides / View all slides">
+            <button onclick="toggleOverview()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 min-h-[36px]" title="Ver todos os slides / View all slides">
                 <i class="fa-solid fa-grid-2 text-zome-pink"></i>
-                <span id="btn-index-text" class="hidden sm:inline">Índice</span>
+                <span id="btn-index-text" class="hidden md:inline">Índice</span>
             </button>
-            <div class="text-xs font-semibold bg-zome-dark px-3 py-1.5 rounded-lg border border-white/10">
+            <div class="text-[11px] sm:text-xs font-semibold bg-zome-dark px-2.5 py-1.5 rounded-lg border border-white/10 min-h-[36px] flex items-center">
                 <span id="current-slide-num" class="text-zome-pink">1</span>
-                <span class="text-slate-400"> / </span>
+                <span class="text-slate-400 mx-0.5">/</span>
                 <span id="total-slides-num">11</span>
             </div>
-            <button onclick="toggleFullScreen()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" title="Ecrã Inteiro / Fullscreen">
+            <button onclick="toggleFullScreen()" class="hidden sm:flex items-center justify-center text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition min-h-[36px] min-w-[36px]" title="Ecrã Inteiro / Fullscreen">
                 <i class="fa-solid fa-expand"></i>
             </button>
         </div>
@@ -102,40 +110,40 @@
     </div>
 
     <!-- Main Presentation Stage -->
-    <main id="presentation-stage" class="flex-1 relative overflow-hidden flex items-center justify-center p-3 sm:p-6 md:p-8 bg-gradient-to-br from-slate-100 to-slate-200">
+    <main id="presentation-stage" class="flex-1 min-h-0 relative overflow-hidden flex items-center justify-center p-2 sm:p-5 md:p-8 bg-gradient-to-br from-slate-100 to-slate-200">
         
         <!-- Dynamic Slide Container -->
-        <div id="slide-container" class="w-full max-w-6xl h-full max-h-[760px] bg-white rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden flex flex-col relative">
+        <div id="slide-container" class="w-full max-w-6xl h-full max-h-[760px] bg-white rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-slate-200/80 overflow-hidden flex flex-col relative">
             <!-- Slide content is injected here via JS -->
         </div>
 
     </main>
 
     <!-- Bottom Controls Bar -->
-    <footer class="w-full bg-white border-t border-slate-200 px-4 sm:px-8 py-3 flex items-center justify-between z-20 shrink-0">
-        <div class="flex items-center gap-2 text-xs text-slate-500">
-            <span class="font-bold text-zome-navy">Renato Leão</span>
-            <span class="hidden sm:inline">• +351 916 306 106</span>
+    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 z-20 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-500 min-w-0">
+            <span class="font-bold text-zome-navy truncate">Renato Leão</span>
+            <span class="hidden lg:inline">• +351 916 306 106</span>
             <span class="text-slate-300">•</span>
-            <a href="https://renatoleaopt.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-zome-pink hover:text-zome-navy transition inline-flex items-center gap-1">
+            <a href="https://renatoleaopt.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-zome-pink hover:text-zome-navy transition inline-flex items-center gap-1 shrink-0 py-1">
                 <span>Private Advisory</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
         </div>
 
         <!-- Navigation Buttons -->
-        <div class="flex items-center gap-3">
-            <button id="prev-btn" onclick="prevSlide()" class="px-4 py-2 rounded-xl border border-slate-300 text-zome-navy font-semibold text-sm hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button id="prev-btn" onclick="prevSlide()" class="px-3 sm:px-4 py-2 min-h-[40px] rounded-xl border border-slate-300 text-zome-navy font-semibold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 sm:gap-2">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span id="btn-prev-text" class="hidden sm:inline">Anterior</span>
             </button>
-            <button id="next-btn" onclick="nextSlide()" class="px-5 py-2 rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-semibold text-sm shadow-md shadow-zome-pink/25 transition flex items-center gap-2">
+            <button id="next-btn" onclick="nextSlide()" class="px-4 sm:px-5 py-2 min-h-[40px] rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-semibold text-xs sm:text-sm shadow-md shadow-zome-pink/25 transition flex items-center gap-1.5 sm:gap-2">
                 <span id="btn-next-text">Seguinte</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
 
-        <div id="footer-tagline" class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-400">
+        <div id="footer-tagline" class="hidden xl:flex items-center gap-2 text-xs font-medium text-slate-400">
             <span>+Acompanhamento</span>
             <span class="text-zome-pink">•</span>
             <span>+Simples</span>
@@ -145,15 +153,7 @@
     </footer>
 
     <!-- Overview Modal (Slide Index) -->
-    <div id="overview-modal" class="fixed inset-0 bg-zome-dark/90 backdrop-blur-sm z-50 hidden flex-col p-6 sm:p-10 overflow-y-auto">
-        <div class="max-w-6xl w-full mx-auto flex justify-between items-center mb-6 text-white">
-            <div>
-                <h2 id="modal-title" class="text-2xl font-bold">Índice da Apresentação</h2>
-                <p id="modal-subtitle" class="text-sm text-slate-400">Selecione um slide para navegar diretamente</p>
-            </div>
-            <button onclick="toggleOverview()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-zome-pink text-white flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
+    <div id="overview-modal" class="fixed inset-0 bg-zome-dark/95 backdrop-blur-sm z-50 hidden flex-col p-4 sm:p-10 overflow-y-auto slide-scroll">
         </div>
         <div id="overview-grid" class="max-w-6xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Populated by JS -->
@@ -194,43 +194,43 @@
                         title: "Capa: Posicionamento Prime",
                         badge: "Private Advisory",
                         render: () => `
-                            <div class="h-full flex flex-col lg:flex-row bg-zome-navy text-white relative overflow-hidden">
+                            <div class="min-h-full flex flex-col lg:flex-row bg-zome-navy text-white relative overflow-x-hidden">
                                 <div class="absolute -right-24 -top-24 w-96 h-96 bg-zome-pink/20 rounded-full blur-3xl pointer-events-none"></div>
                                 <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                                <div class="flex-1 p-8 sm:p-12 lg:p-16 flex flex-col justify-between z-10 slide-scroll overflow-y-auto">
+                                <div class="flex-1 p-5 sm:p-10 lg:p-16 flex flex-col justify-between z-10">
                                     <div>
-                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-zome-pink mb-6">
+                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-zome-pink mb-4 sm:mb-6">
                                             <i class="fa-solid fa-crown"></i> Gestão Estratégica de Património Imobiliário
                                         </div>
-                                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-6">
+                                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4 sm:mb-6">
                                             Venda o Seu Imóvel pelo <span class="text-zome-pink">Valor Máximo de Mercado</span>, com Proteção Total e Zero Desgaste.
                                         </h1>
-                                        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                                        <p class="text-slate-300 text-sm sm:text-lg max-w-xl leading-relaxed">
                                             Representação exclusiva orientada para resultados: posicionamento estratégico, triagem rigorosa de compradores e negociação de alta performance até à escritura.
                                         </p>
                                     </div>
 
-                                    <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                        <div class="flex items-center gap-4">
-                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/150x150/E61E6E/FFFFFF?text=RL';" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-lg shrink-0 bg-zome-dark">
-                                            <div>
-                                                <h2 class="text-xl font-bold text-white">Renato Leão</h2>
+                                    <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3 sm:gap-4">
+                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/150x150/E61E6E/FFFFFF?text=RL';" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-lg shrink-0 bg-zome-dark">
+                                            <div class="min-w-0">
+                                                <h2 class="text-lg sm:text-xl font-bold text-white truncate">Renato Leão</h2>
                                                 <p class="text-xs text-slate-300 font-medium">Consultor Imobiliário Prime • <span class="text-white font-semibold">Zome Portugal</span></p>
-                                                <div class="flex flex-wrap items-center gap-3 mt-2">
-                                                    <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-zome-pink hover:text-white transition">
+                                                <div class="flex flex-wrap items-center gap-3 mt-1.5 sm:mt-2">
+                                                    <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-zome-pink hover:text-white transition py-1">
                                                         <i class="fa-solid fa-calculator"></i> Estudo de Mercado Online <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                                     </a>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="flex flex-col text-xs sm:text-right text-slate-300 space-y-1">
-                                            <a href="tel:+351916306106" class="hover:text-zome-pink transition font-semibold text-sm text-white">
+                                            <a href="tel:+351916306106" class="hover:text-zome-pink transition font-semibold text-sm text-white inline-flex sm:justify-end items-center py-0.5">
                                                 <i class="fa-solid fa-phone text-zome-pink mr-1.5"></i> +351 916 306 106
                                             </a>
                                             <span class="text-[10px] text-slate-400">(Chamada para a rede móvel nacional)</span>
-                                            <a href="mailto:renato.leao@zome.pt" class="hover:text-zome-pink transition">
-                                                <i class="fa-solid fa-envelope text-zome-pink mr-1.5"></i> renato.leao@zome.pt
+                                            <a href="mailto:renato.leao@zome.pt" class="hover:text-zome-pink transition inline-flex sm:justify-end items-center py-0.5 break-all">
+                                                <i class="fa-solid fa-envelope text-zome-pink mr-1.5 shrink-0"></i> renato.leao@zome.pt
                                             </a>
                                         </div>
                                     </div>
@@ -259,29 +259,29 @@
                         title: "O Compromisso",
                         badge: "Posicionamento",
                         render: () => `
-                            <div class="h-full flex flex-col justify-center items-center text-center p-8 sm:p-16 bg-white relative slide-scroll overflow-y-auto">
-                                <div class="w-16 h-16 rounded-2xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-2xl mb-6">
+                            <div class="min-h-full flex flex-col justify-center items-center text-center p-5 sm:p-12 lg:p-16 bg-white relative">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6 shrink-0">
                                     <i class="fa-solid fa-handshake-angle"></i>
                                 </div>
-                                <span class="text-xs font-bold uppercase tracking-widest text-zome-pink mb-3">O Nosso Compromisso Consigo</span>
-                                <h2 class="text-3xl sm:text-5xl font-extrabold text-zome-navy max-w-3xl leading-tight mb-6">
+                                <span class="text-xs font-bold uppercase tracking-widest text-zome-pink mb-2 sm:mb-3">O Nosso Compromisso Consigo</span>
+                                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-zome-navy max-w-3xl leading-tight mb-4 sm:mb-6">
                                     Consigo Sempre. Porque o Seu Património Merece Excelência.
                                 </h2>
-                                <p class="text-slate-600 text-base sm:text-xl max-w-2xl leading-relaxed mb-10">
+                                <p class="text-slate-600 text-sm sm:text-xl max-w-2xl leading-relaxed mb-6 sm:mb-10">
                                     Vender uma casa não é apenas abrir portas. É gerir um dos seus maiores ativos financeiros. O meu compromisso é <strong class="text-zome-navy">defender o seu preço</strong>, filtrar curiosos e garantir que cada passo é dado com total segurança jurídica e financeira.
                                 </p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl w-full text-left">
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-shield-halved text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Defesa Intransigente do Valor</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl w-full text-left">
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-shield-halved text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Defesa Intransigente do Valor</span>
                                     </div>
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-user-check text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Compradores Qualificados</span>
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-user-check text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Compradores Qualificados</span>
                                     </div>
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-file-signature text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Segurança Jurídica Total</span>
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-file-signature text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Segurança Jurídica Total</span>
                                     </div>
                                 </div>
                             </div>
@@ -291,48 +291,48 @@
                         title: "Os 3 Pilares da Sua Tranquilidade",
                         badge: "Benefícios Diretos",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
-                                <div class="mb-6">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
+                                <div class="mb-4 sm:mb-6">
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Certeza no Serviço</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">O Que Ganha ao Trabalhar Comigo?</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Focamo-nos nos três fatores que realmente protegem o seu património e a sua qualidade de vida.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">O Que Ganha ao Trabalhar Comigo?</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Focamo-nos nos três fatores que realmente protegem o seu património e a sua qualidade de vida.</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 my-auto">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-solid fa-chart-line"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Retorno Financeiro</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">1. Maximização do Valor de Venda</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">1. Maximização do Valor de Venda</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 Não adivinhamos preços. Utilizamos estudos comparativos de transações reais para posicionar o seu imóvel no ponto exato que gera competição entre compradores e evita descontos desnecessários.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-solid fa-scale-balanced"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Simples</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">2. Zero Burocracia e Risco Zero</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">2. Zero Burocracia e Risco Zero</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 Esqueça a papelada interminável. Uma equipa multidisciplinar (Jurídica, Processual e Financeira) trata de tudo: desde certificados até à validação bancária do comprador.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-regular fa-clock"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Feliz</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">3. O Seu Tempo e Privacidade</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">3. O Seu Tempo e Privacidade</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 Filtramos todas as chamadas e visitas. Só entram em sua casa compradores previamente qualificados e com real capacidade financeira. Você mantém a sua rotina sem interrupções.
                                             </p>
                                         </div>
@@ -351,44 +351,44 @@
                             const netAmateur = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(simPropertyValue - amateurLoss);
 
                             return `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Impacto no Seu Património</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Quanto Custa Vender Sem Representação Profissional?</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Estudos de mercado demonstram que imóveis vendidos sem estratégia perdem em média <strong>7% a 10%</strong> do seu valor devido a desgaste de anúncio e negociação emocional.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Quanto Custa Vender Sem Representação Profissional?</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Estudos de mercado demonstram que imóveis vendidos sem estratégia perdem em média <strong>7% a 10%</strong> do seu valor devido a desgaste de anúncio e negociação emocional.</p>
                                 </div>
 
-                                <div class="my-auto py-4">
-                                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
-                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                            <label for="price-slider" class="text-sm font-bold text-zome-navy uppercase tracking-wider">Valor Estimado do Seu Imóvel:</label>
-                                            <span id="sim-display-val" class="text-2xl sm:text-3xl font-extrabold text-zome-pink">${formattedVal}</span>
+                                <div class="my-auto py-3 sm:py-4">
+                                    <div class="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+                                            <label for="price-slider" class="text-xs sm:text-sm font-bold text-zome-navy uppercase tracking-wider">Valor Estimado do Seu Imóvel:</label>
+                                            <span id="sim-display-val" class="text-xl sm:text-3xl font-extrabold text-zome-pink">${formattedVal}</span>
                                         </div>
-                                        <input id="price-slider" type="range" min="150000" max="2500000" step="25000" value="${simPropertyValue}" oninput="updateSimulator(this.value)" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-zome-pink mb-8">
+                                        <input id="price-slider" type="range" min="150000" max="2500000" step="25000" value="${simPropertyValue}" oninput="updateSimulator(this.value)" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-zome-pink mb-5 sm:mb-8">
 
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            <div class="p-6 rounded-2xl bg-white border border-red-200 shadow-sm">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <span class="text-xs font-bold uppercase tracking-wider text-red-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Venda Particular / Sem Estratégia</span>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                                            <div class="p-4 sm:p-6 rounded-2xl bg-white border border-red-200 shadow-sm">
+                                                <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                                                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Venda Particular / Sem Estratégia</span>
                                                 </div>
-                                                <div class="text-xs text-slate-500 mb-3">Perda média estimada (-8,5% por desgaste e cedências):</div>
-                                                <div id="sim-loss-val" class="text-2xl sm:text-3xl font-extrabold text-red-600 mb-2">- ${formattedLoss}</div>
+                                                <div class="text-xs text-slate-500 mb-2 sm:mb-3">Perda média estimada (-8,5% por desgaste e cedências):</div>
+                                                <div id="sim-loss-val" class="text-xl sm:text-3xl font-extrabold text-red-600 mb-2">- ${formattedLoss}</div>
                                                 <div class="text-xs text-slate-600 border-t border-slate-100 pt-2">Valor realizado estimado: <strong id="sim-amateur-net">${netAmateur}</strong></div>
                                             </div>
 
-                                            <div class="p-6 rounded-2xl bg-zome-navy text-white border-2 border-zome-pink shadow-lg">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <span class="text-xs font-bold uppercase tracking-wider text-zome-pink"><i class="fa-solid fa-shield-check mr-1"></i> Representação Prime Renato Leão</span>
+                                            <div class="p-4 sm:p-6 rounded-2xl bg-zome-navy text-white border-2 border-zome-pink shadow-lg">
+                                                <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                                                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zome-pink"><i class="fa-solid fa-shield-check mr-1"></i> Representação Prime Renato Leão</span>
                                                 </div>
-                                                <div class="text-xs text-slate-300 mb-3">Objetivo: Proteger e maximizar o valor real de mercado:</div>
-                                                <div id="sim-prime-val" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">${formattedVal}</div>
+                                                <div class="text-xs text-slate-300 mb-2 sm:mb-3">Objetivo: Proteger e maximizar o valor real de mercado:</div>
+                                                <div id="sim-prime-val" class="text-xl sm:text-3xl font-extrabold text-white mb-2">${formattedVal}</div>
                                                 <div class="text-xs text-slate-300 border-t border-white/15 pt-2">Com <strong class="text-zome-pink">Partilha 50/50</strong> + Compradores Pré-Qualificados</div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="text-xs text-slate-500 text-center">
+                                <div class="text-[11px] sm:text-xs text-slate-500 text-center mt-2">
                                     *Simulação ilustrativa baseada no diferencial médio entre imóveis com lançamento estratégico profissional vs. imóveis expostos sem gestão de preço e qualificação.
                                 </div>
                             </div>
@@ -399,48 +399,48 @@
                         title: "O Mapa da Venda Segura",
                         badge: "Processo Blindado",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Controlo Total</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Do Primeiro Contacto à Escritura: Tudo Sob Controlo</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">A maioria dos negócios falha por falhas processuais ou falta de qualificação financeira. Connosco, cada etapa é blindada por especialistas:</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Do Primeiro Contacto à Escritura: Tudo Sob Controlo</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">A maioria dos negócios falha por falhas processuais ou falta de qualificação financeira. Connosco, cada etapa é blindada por especialistas:</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 my-auto py-4">
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-navy text-white font-bold flex items-center justify-center shrink-0">01</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">01</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Preparação & Avaliação</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Estudo comparativo de mercado, plano de marketing e auditoria documental completa (Certificado Energético, Caderneta, Licença).</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Preparação & Avaliação</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Estudo comparativo de mercado, plano de marketing e auditoria documental completa (Certificado Energético, Caderneta, Licença).</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink text-white font-bold flex items-center justify-center shrink-0">02</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink text-white font-bold text-sm flex items-center justify-center shrink-0">02</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Qualificação Rigorosa</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Triagem financeira prévia de todos os interessados através do nosso departamento de crédito — zero visitas de "turismo imobiliário".</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Qualificação Rigorosa</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Triagem financeira prévia de todos os interessados através do nosso departamento de crédito — zero visitas de "turismo imobiliário".</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink text-white font-bold flex items-center justify-center shrink-0">03</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink text-white font-bold text-sm flex items-center justify-center shrink-0">03</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Negociação & CPCV</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Defesa intransigente do seu valor, redação jurídica segura do Contrato de Promessa de Compra e Venda e gestão de distrates.</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Negociação & CPCV</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Defesa intransigente do seu valor, redação jurídica segura do Contrato de Promessa de Compra e Venda e gestão de distrates.</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-navy text-white font-bold flex items-center justify-center shrink-0">04</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">04</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Apoio Fiscal & Escritura</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Acompanhamento no cálculo de eventuais mais-valias, agendamento e presença garantida ao seu lado no dia da escritura.</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Apoio Fiscal & Escritura</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Acompanhamento no cálculo de eventuais mais-valias, agendamento e presença garantida ao seu lado no dia da escritura.</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="bg-zome-navy text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                                <div class="bg-zome-navy text-white rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs mt-2">
                                     <span class="font-bold text-zome-pink uppercase tracking-wider"><i class="fa-solid fa-users-gear mr-1.5"></i> Equipa ao seu dispor:</span>
                                     <div class="flex flex-wrap gap-2 sm:gap-4 text-slate-200">
                                         <span>• Jurídico</span>
@@ -457,14 +457,14 @@
                         title: "O Plano de Ação de Renato Leão",
                         badge: "Método em 5 Passos",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-10 bg-white slide-scroll overflow-y-auto">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 bg-white">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
                                     <div>
                                         <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Certeza no Consultor</span>
-                                        <h2 class="text-2xl sm:text-3xl font-extrabold text-zome-navy mt-0.5">O Meu Plano de Ação Para Vender a Sua Casa</h2>
+                                        <h2 class="text-xl sm:text-3xl font-extrabold text-zome-navy mt-0.5">O Meu Plano de Ação Para Vender a Sua Casa</h2>
                                     </div>
-                                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
-                                        <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/100x100/14233C/FFFFFF?text=RL';" class="w-10 h-10 rounded-full object-cover object-top border border-zome-pink shrink-0">
+                                    <div class="flex items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 self-start sm:self-auto">
+                                        <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/100x100/14233C/FFFFFF?text=RL';" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover object-top border border-zome-pink shrink-0">
                                         <div class="text-xs">
                                             <div class="font-bold text-zome-navy">Renato Leão</div>
                                             <div class="text-slate-500">Consultor Imobiliário Prime</div>
@@ -472,26 +472,26 @@
                                     </div>
                                 </div>
 
-                                <div class="space-y-3 my-auto py-2">
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">1. AVALIAÇÃO</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Sem Achismos:</strong> Estudo comparativo detalhado com imóveis vendidos e à venda na sua zona para definir o preço que maximiza o seu ganho.</p>
+                                <div class="space-y-2.5 sm:space-y-3 my-auto py-3">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">1. AVALIAÇÃO</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Sem Achismos:</strong> Estudo comparativo detalhado com imóveis vendidos e à venda na sua zona para definir o preço que maximiza o seu ganho.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-xs shrink-0 mt-0.5">2. PREPARAÇÃO</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Primeira Impressão Memorável:</strong> Reportagem fotográfica profissional e aconselhamento de valorização para destacar a casa da concorrência.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">2. PREPARAÇÃO</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Primeira Impressão Memorável:</strong> Reportagem fotográfica profissional e aconselhamento de valorização para destacar a casa da concorrência.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">3. DIVULGAÇÃO</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Partilha Total a 50/50:</strong> Promoção nos principais portais e partilha de comissão com todas as agências imobiliárias, sem custo extra para si.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">3. DIVULGAÇÃO</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Partilha Total a 50/50:</strong> Promoção nos principais portais e partilha de comissão com todas as agências imobiliárias, sem custo extra para si.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-xs shrink-0 mt-0.5">4. SELEÇÃO</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Compradores Aprovados:</strong> Departamento financeiro premiado pelos maiores bancos viabiliza o crédito do comprador com rapidez.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">4. SELEÇÃO</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Compradores Aprovados:</strong> Departamento financeiro premiado pelos maiores bancos viabiliza o crédito do comprador com rapidez.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">5. ASSESSORIA</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Feedback Constante:</strong> Comunicação na frequência que preferir, com relatórios de visitas e análise contínua do mercado.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">5. ASSESSORIA</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Feedback Constante:</strong> Comunicação na frequência que preferir, com relatórios de visitas e análise contínua do mercado.</p>
                                     </div>
                                 </div>
                             </div>
@@ -501,24 +501,24 @@
                         title: "Marketing de Alta Conversão",
                         badge: "Visibilidade Máxima",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Estratégia de Promoção</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Visibilidade Máxima Onde os Compradores Estão</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Combinamos o alcance global da internet com a eficácia das ações locais de proximidade.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Visibilidade Máxima Onde os Compradores Estão</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Combinamos o alcance global da internet com a eficácia das ações locais de proximidade.</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto py-4">
-                                    <div class="rounded-2xl bg-zome-navy text-white p-8 flex flex-col justify-between relative overflow-hidden">
-                                        <div class="absolute -right-10 -bottom-10 text-white/5 text-9xl pointer-events-none">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 my-auto py-3 sm:py-4">
+                                    <div class="rounded-2xl bg-zome-navy text-white p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="absolute -right-10 -bottom-10 text-white/5 text-8xl sm:text-9xl pointer-events-none">
                                             <i class="fa-solid fa-globe"></i>
                                         </div>
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-xl mb-6">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-lg sm:text-xl mb-4 sm:mb-6">
                                                 <i class="fa-solid fa-laptop-house"></i>
                                             </div>
-                                            <h3 class="text-2xl font-bold mb-3">Promoção Digital de Precisão</h3>
-                                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                            <h3 class="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Promoção Digital de Precisão</h3>
+                                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
                                                 Hoje, mais de 90% dos compradores iniciam a pesquisa online. O seu imóvel terá destaque imediato nos principais portais nacionais e internacionais.
                                             </p>
                                         </div>
@@ -529,16 +529,16 @@
                                         </ul>
                                     </div>
 
-                                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-8 flex flex-col justify-between relative overflow-hidden">
-                                        <div class="absolute -right-10 -bottom-10 text-zome-navy/5 text-9xl pointer-events-none">
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="absolute -right-10 -bottom-10 text-zome-navy/5 text-8xl sm:text-9xl pointer-events-none">
                                             <i class="fa-solid fa-map-location-dot"></i>
                                         </div>
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-xl mb-6">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg sm:text-xl mb-4 sm:mb-6">
                                                 <i class="fa-solid fa-bullhorn"></i>
                                             </div>
-                                            <h3 class="text-2xl font-bold text-zome-navy mb-3">Promoção Local de Proximidade</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                            <h3 class="text-xl sm:text-2xl font-bold text-zome-navy mb-2 sm:mb-3">Promoção Local de Proximidade</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
                                                 Muitos compradores já vivem ou trabalham na sua zona, ou têm familiares que querem mudar-se para perto. Ativamos toda a vizinhança.
                                             </p>
                                         </div>
@@ -556,40 +556,40 @@
                         title: "A Força da Partilha",
                         badge: "Rede Aberta 50/50",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div class="text-center max-w-3xl mx-auto">
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Exposição Total ao Mercado</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">A Sua Casa Exposta a Todo o Mercado, Com Um Único Interlocutor</h2>
-                                    <p class="text-slate-600 text-sm sm:text-base mt-3">
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">A Sua Casa Exposta a Todo o Mercado, Com Um Único Interlocutor</h2>
+                                    <p class="text-slate-600 text-xs sm:text-base mt-2 sm:mt-3">
                                         Ao confiar-me a venda em exclusivo, <strong class="text-zome-navy">não está a fechar portas — está a abri-las todas</strong>. Partilhamos negócios a 50/50 com todas as redes imobiliárias.
                                     </p>
                                 </div>
 
-                                <div class="my-auto py-4 flex flex-col items-center justify-center">
-                                    <div class="relative w-full max-w-3xl bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col items-center">
-                                        <div class="bg-zome-navy text-white px-6 py-4 rounded-2xl shadow-xl border-2 border-zome-pink text-center mb-6 z-10">
-                                            <div class="text-xs uppercase tracking-widest text-zome-pink font-bold">Ponto Único de Contacto</div>
-                                            <div class="text-lg sm:text-xl font-extrabold mt-0.5">Renato Leão • Zome Portugal</div>
+                                <div class="my-auto py-3 sm:py-4 flex flex-col items-center justify-center">
+                                    <div class="relative w-full max-w-3xl bg-slate-50 rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-8 flex flex-col items-center">
+                                        <div class="bg-zome-navy text-white px-5 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-xl border-2 border-zome-pink text-center mb-4 sm:mb-6 z-10 w-full sm:w-auto">
+                                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-zome-pink font-bold">Ponto Único de Contacto</div>
+                                            <div class="text-base sm:text-xl font-extrabold mt-0.5">Renato Leão • Zome Portugal</div>
                                         </div>
 
-                                        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Partilha Ativa com Todas as Redes do Mercado (Incluindo Segmento Alto & Luxo):</div>
-                                        <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
-                                            <span class="px-3.5 py-1.5 rounded-full bg-zome-navy text-white border border-zome-pink text-xs font-bold shadow-sm">Zome Luxury</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">JLL</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Dils</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Savills</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Sotheby's</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Christie's</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">RE/MAX</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Century 21</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">ERA Real Estate</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">KW Portugal</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">+ Todas as Agências Licenciadas</span>
+                                        <div class="text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">Partilha Ativa com Todas as Redes do Mercado (Incluindo Segmento Alto & Luxo):</div>
+                                        <div class="flex flex-wrap justify-center gap-1.5 sm:gap-3">
+                                            <span class="px-3 py-1 rounded-full bg-zome-navy text-white border border-zome-pink text-[11px] sm:text-xs font-bold shadow-sm">Zome Luxury</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">JLL</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Dils</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Savills</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Sotheby's</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Christie's</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">RE/MAX</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Century 21</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">ERA Real Estate</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">KW Portugal</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">+ Todas as Agências Licenciadas</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="bg-zome-pink/10 border border-zome-pink/20 rounded-xl p-4 text-center text-sm text-zome-navy">
+                                <div class="bg-zome-pink/10 border border-zome-pink/20 rounded-xl p-3.5 sm:p-4 text-center text-xs sm:text-sm text-zome-navy mt-2">
                                     <strong>A vantagem para si:</strong> Tem milhares de consultores a trazer compradores para a sua casa, mas apenas <strong>uma pessoa</strong> a filtrar, negociar e defender os seus interesses.
                                 </div>
                             </div>
@@ -599,52 +599,52 @@
                         title: "A Solidez da Nossa Rede em Números",
                         badge: "Prova de Escala",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-zome-navy text-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-zome-navy text-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Escala e Resultados</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">A Nossa Força em Números: Os Resultados Falam Por Si.</h2>
-                                    <p class="text-slate-300 text-sm sm:text-base mt-2">Quase 20 anos de experiência aliados à tecnologia imobiliária mais avançada em Portugal.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold mt-1">A Nossa Força em Números: Os Resultados Falam Por Si.</h2>
+                                    <p class="text-slate-300 text-xs sm:text-base mt-1.5 sm:mt-2">Quase 20 anos de experiência aliados à tecnologia imobiliária mais avançada em Portugal.</p>
                                 </div>
 
-                                <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 my-auto py-4">
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">20.528</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Clientes Satisfeitos</div>
-                                        <p class="text-xs text-slate-400 mt-1">Famílias que confiaram o seu património à nossa equipa.</p>
+                                <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">20.528</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Clientes Satisfeitos</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Famílias que confiaram o seu património à nossa equipa.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-white">+2.135</div>
-                                        <div class="text-sm font-semibold text-zome-pink mt-1">Associados na Rede</div>
-                                        <p class="text-xs text-slate-400 mt-1">Uma comunidade unida a trabalhar em sinergia.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-white">+2.135</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-zome-pink mt-1">Associados na Rede</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Uma comunidade unida a trabalhar em sinergia.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">1.672</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Consultores Imobiliários</div>
-                                        <p class="text-xs text-slate-400 mt-1">Prontos a cruzar compradores com o seu imóvel.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">1.672</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Consultores Imobiliários</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Prontos a cruzar compradores com o seu imóvel.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-white">60</div>
-                                        <div class="text-sm font-semibold text-zome-pink mt-1">Contratos Por Dia</div>
-                                        <p class="text-xs text-slate-400 mt-1">Ritmo diário de negócios concretizados com sucesso.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-white">60</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-zome-pink mt-1">Contratos Por Dia</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Ritmo diário de negócios concretizados com sucesso.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">56</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Hubs Imobiliários</div>
-                                        <p class="text-xs text-slate-400 mt-1">Espaços modernos, ágeis e em expansão internacional.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">56</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Hubs Imobiliários</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Espaços modernos, ágeis e em expansão internacional.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-zome-pink to-pink-600 text-white flex flex-col justify-center">
-                                        <div class="text-3xl sm:text-4xl font-extrabold">1</div>
-                                        <div class="text-base font-bold mt-1">Oportunidade Única</div>
-                                        <p class="text-xs text-white/90 mt-1">Vender a sua casa nas melhores condições do mercado.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-zome-pink to-pink-600 text-white flex flex-col justify-center">
+                                        <div class="text-2xl sm:text-4xl font-extrabold">1</div>
+                                        <div class="text-sm sm:text-base font-bold mt-1">Oportunidade Única</div>
+                                        <p class="text-[11px] sm:text-xs text-white/90 mt-1">Vender a sua casa nas melhores condições do mercado.</p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-t border-white/10 pt-3 mt-2">
                                     <span>Localização dos Hubs: <strong class="text-white">zome.to/hubs</strong></span>
                                     <span class="text-zome-pink font-semibold">Solidez • Inovação • Resultados</span>
                                 </div>
@@ -655,53 +655,53 @@
                         title: "Guia Rápido de Valorização",
                         badge: "Preparação Para Visitas",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Consultoria Prática</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Como Preparar a Sua Casa Para Encantar o Comprador</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Pequenos detalhes que aumentam a perceção de valor e aceleram a decisão de compra:</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Como Preparar a Sua Casa Para Encantar o Comprador</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Pequenos detalhes que aumentam a perceção de valor e aceleram a decisão de compra:</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-4">
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-wind"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">1. Arejar e Ventilar</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">1. Arejar e Ventilar</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Abrir as janelas 30 minutos antes da visita para renovar o ar e criar uma sensação imediata de frescura.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-sparkles"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">2. Limpeza e Ordem</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">2. Limpeza e Ordem</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Bancadas da cozinha e casas de banho livres de objetos do dia a dia transmitem amplitude e cuidado.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-regular fa-lightbulb"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">3. Iluminação Acolhedora</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">3. Iluminação Acolhedora</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Abrir todas as persianas e ligar as luzes interiores, mesmo de dia, para eliminar sombras e valorizar os espaços.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-box-archive"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">4. Despersonalização</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">4. Despersonalização</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Guardar fotografias pessoais e objetos de valor permite que o comprador se imagine a viver ali.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sm:col-span-2 lg:col-span-2 flex flex-col justify-center">
-                                        <div class="flex items-start gap-4">
-                                            <div class="w-10 h-10 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg shrink-0">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sm:col-span-2 lg:col-span-2 flex flex-col justify-center">
+                                        <div class="flex items-start gap-3 sm:gap-4">
+                                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg shrink-0">
                                                 <i class="fa-solid fa-paw"></i>
                                             </div>
                                             <div>
-                                                <h3 class="font-bold text-zome-navy mb-1">5. Conforto Durante a Visita (Animais de Estimação)</h3>
+                                                <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">5. Conforto Durante a Visita (Animais de Estimação)</h3>
                                                 <p class="text-xs text-slate-600 leading-relaxed">Para garantir que os potenciais compradores mantêm o foco total nos detalhes do imóvel e se sentem totalmente à vontade, recomendamos que, sempre que possível, os animais de estimação não estejam presentes durante a visita.</p>
                                             </div>
                                         </div>
@@ -714,33 +714,33 @@
                         title: "Prova Social e Testemunho",
                         badge: "Clientes Reais",
                         render: () => `
-                            <div class="h-full flex flex-col justify-center items-center p-6 sm:p-14 bg-slate-50 relative slide-scroll overflow-y-auto">
-                                <div class="max-w-3xl w-full bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/80 relative">
-                                    <div class="w-14 h-14 rounded-2xl bg-zome-pink text-white flex items-center justify-center text-2xl absolute -top-7 left-8 shadow-lg">
+                            <div class="min-h-full flex flex-col justify-center items-center p-5 sm:p-10 lg:p-14 bg-slate-50 relative">
+                                <div class="max-w-3xl w-full bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-12 shadow-lg sm:shadow-xl border border-slate-200/80 relative mt-4 sm:mt-0">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-zome-pink text-white flex items-center justify-center text-lg sm:text-2xl absolute -top-6 sm:-top-7 left-6 sm:left-8 shadow-lg">
                                         <i class="fa-solid fa-quote-left"></i>
                                     </div>
 
-                                    <div class="mt-4">
-                                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                                    <div class="mt-3 sm:mt-4">
+                                        <div class="flex flex-wrap items-center gap-1 text-amber-400 text-xs sm:text-sm mb-3 sm:mb-4">
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
-                                            <span class="text-xs text-slate-400 font-medium ml-2">Experiência Verificada</span>
+                                            <span class="text-xs text-slate-400 font-medium ml-1 sm:ml-2">Experiência Verificada</span>
                                         </div>
 
-                                        <blockquote class="text-slate-700 text-base sm:text-xl leading-relaxed italic font-medium mb-8">
+                                        <blockquote class="text-slate-700 text-sm sm:text-xl leading-relaxed italic font-medium mb-6 sm:mb-8">
                                             "Excelentes pessoas, excelentes profissionais que nos surpreenderam e tornaram tudo muito simples e agradável. Era tanta a papelada e passos a dar que desconhecíamos, que acho mesmo que sem estas pessoas ao nosso lado tinha sido impossível lidar com tudo. Temos que agradecer muito a forma ágil como trataram o nosso processo, que aparentemente não era dos mais fáceis, e a informação permanente que nos foram passando, que nos manteve sempre tranquilos."
                                         </blockquote>
 
-                                        <div class="flex items-center justify-between border-t border-slate-100 pt-6">
-                                            <div class="flex items-center gap-4">
-                                                <div class="w-12 h-12 rounded-full bg-zome-navy text-white font-bold flex items-center justify-center">
+                                        <div class="flex items-center justify-between border-t border-slate-100 pt-4 sm:pt-6">
+                                            <div class="flex items-center gap-3 sm:gap-4">
+                                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">
                                                     HF
                                                 </div>
                                                 <div>
-                                                    <div class="font-bold text-zome-navy text-base">Helena Faria</div>
+                                                    <div class="font-bold text-zome-navy text-sm sm:text-base">Helena Faria</div>
                                                     <div class="text-xs text-slate-500">Professora, Porto</div>
                                                 </div>
                                             </div>
@@ -757,48 +757,48 @@
                         title: "Próximo Passo (Fecho Direto)",
                         badge: "Vamos Começar?",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-8 sm:p-14 bg-zome-navy text-white relative overflow-hidden slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-14 bg-zome-navy text-white relative overflow-x-hidden">
                                 <div class="absolute right-0 bottom-0 w-96 h-96 bg-zome-pink/20 rounded-full blur-3xl pointer-events-none"></div>
 
                                 <div class="max-w-3xl z-10">
-                                    <span class="inline-block px-3 py-1 rounded-full bg-zome-pink text-white text-xs font-bold uppercase tracking-wider mb-4">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-zome-pink text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
                                         Decisão Inteligente
                                     </span>
-                                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+                                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-3 sm:mb-4">
                                         Vamos Colocar Este Plano em Ação?
                                     </h2>
-                                    <p class="text-slate-300 text-base sm:text-xl leading-relaxed">
+                                    <p class="text-slate-300 text-sm sm:text-xl leading-relaxed">
                                         O próximo passo é simples: validamos o estudo de mercado para o seu imóvel, definimos a estratégia de lançamento e começamos a trabalhar para atingir o melhor resultado.
                                     </p>
                                 </div>
 
-                                <div class="my-auto py-6 z-10">
-                                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                                        <div class="flex items-center gap-5">
-                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/200x200/E61E6E/FFFFFF?text=RL';" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-xl shrink-0 bg-zome-dark">
-                                            <div>
-                                                <h3 class="text-2xl font-bold text-white">Renato Leão</h3>
-                                                <p class="text-sm text-zome-pink font-semibold">Consultor Imobiliário Prime • <span class="text-white">Zome Portugal</span></p>
-                                                <div class="mt-3 space-y-1 text-sm text-slate-200">
-                                                    <div><i class="fa-solid fa-phone text-zome-pink w-5"></i> <strong>+351 916 306 106</strong> <span class="text-xs text-slate-400">(Rede móvel nacional)</span></div>
-                                                    <div><i class="fa-solid fa-envelope text-zome-pink w-5"></i> renato.leao@zome.pt</div>
-                                                    <div><i class="fa-solid fa-globe text-zome-pink w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
+                                <div class="my-auto py-4 sm:py-6 z-10">
+                                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl sm:rounded-3xl p-4 sm:p-8 max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6">
+                                        <div class="flex items-center gap-3.5 sm:gap-5 min-w-0 w-full md:w-auto">
+                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/200x200/E61E6E/FFFFFF?text=RL';" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-xl shrink-0 bg-zome-dark">
+                                            <div class="min-w-0 flex-1">
+                                                <h3 class="text-lg sm:text-2xl font-bold text-white truncate">Renato Leão</h3>
+                                                <p class="text-xs sm:text-sm text-zome-pink font-semibold">Consultor Imobiliário Prime • <span class="text-white">Zome Portugal</span></p>
+                                                <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-slate-200">
+                                                    <div><i class="fa-solid fa-phone text-zome-pink w-4 sm:w-5"></i> <strong>+351 916 306 106</strong> <span class="text-[11px] text-slate-400">(Rede móvel nacional)</span></div>
+                                                    <div class="break-all"><i class="fa-solid fa-envelope text-zome-pink w-4 sm:w-5"></i> renato.leao@zome.pt</div>
+                                                    <div class="break-all"><i class="fa-solid fa-globe text-zome-pink w-4 sm:w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="flex flex-col gap-2 w-full md:w-auto shrink-0">
-                                            <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-3 rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-bold text-sm text-center shadow-lg shadow-zome-pink/30 transition flex items-center justify-center gap-2">
+                                            <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-bold text-xs sm:text-sm text-center shadow-lg shadow-zome-pink/30 transition flex items-center justify-center gap-2">
                                                 <i class="fa-solid fa-house-circle-check"></i> Pedir Avaliação Gratuita
                                             </a>
-                                            <a href="https://wa.me/351916306106?text=Ol%C3%A1%20Renato%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20avaliar%20a%20venda%20do%20meu%20im%C3%B3vel." target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2">
+                                            <a href="https://wa.me/351916306106?text=Ol%C3%A1%20Renato%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20avaliar%20a%20venda%20do%20meu%20im%C3%B3vel." target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2">
                                                 <i class="fa-brands fa-whatsapp text-base"></i> Falar via WhatsApp
                                             </a>
                                             <div class="grid grid-cols-2 gap-2">
-                                                <button onclick="downloadVCard()" class="px-3 py-2 rounded-xl bg-white text-zome-navy hover:bg-slate-100 font-bold text-xs text-center shadow transition flex items-center justify-center gap-1.5">
+                                                <button onclick="downloadVCard()" class="px-3 py-2.5 min-h-[40px] rounded-xl bg-white text-zome-navy hover:bg-slate-100 font-bold text-xs text-center shadow transition flex items-center justify-center gap-1.5">
                                                     <i class="fa-solid fa-address-card text-zome-pink"></i> Guardar vCard
                                                 </button>
-                                                <button onclick="copyContacts()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs text-center border border-white/15 transition flex items-center justify-center gap-1.5">
+                                                <button onclick="copyContacts()" class="px-3 py-2.5 min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs text-center border border-white/15 transition flex items-center justify-center gap-1.5">
                                                     <i class="fa-regular fa-copy"></i> Copiar
                                                 </button>
                                             </div>
@@ -806,7 +806,7 @@
                                     </div>
                                 </div>
 
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-4 z-10 gap-2">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-3 sm:pt-4 z-10 gap-1.5 sm:gap-2">
                                     <span class="font-bold text-white text-sm">Consigo Sempre.</span>
                                     <span>Renato Leão • +Acompanhamento • +Simples • +Feliz</span>
                                 </div>
@@ -837,41 +837,41 @@
                         title: "Cover: Prime Positioning",
                         badge: "Private Advisory",
                         render: () => `
-                            <div class="h-full flex flex-col lg:flex-row bg-zome-navy text-white relative overflow-hidden">
+                            <div class="min-h-full flex flex-col lg:flex-row bg-zome-navy text-white relative overflow-x-hidden">
                                 <div class="absolute -right-24 -top-24 w-96 h-96 bg-zome-pink/20 rounded-full blur-3xl pointer-events-none"></div>
                                 <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                                <div class="flex-1 p-8 sm:p-12 lg:p-16 flex flex-col justify-between z-10 slide-scroll overflow-y-auto">
+                                <div class="flex-1 p-5 sm:p-10 lg:p-16 flex flex-col justify-between z-10">
                                     <div>
-                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-zome-pink mb-6">
+                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-zome-pink mb-4 sm:mb-6">
                                             <i class="fa-solid fa-crown"></i> Strategic Real Estate Asset Management
                                         </div>
-                                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-6">
+                                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4 sm:mb-6">
                                             Sell Your Property for <span class="text-zome-pink">Maximum Market Value</span>, with Total Protection & Zero Friction.
                                         </h1>
-                                        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                                        <p class="text-slate-300 text-sm sm:text-lg max-w-xl leading-relaxed">
                                             Results-driven exclusive representation: strategic positioning, strict buyer qualification, and high-performance negotiation through to the final deed.
                                         </p>
                                     </div>
 
-                                    <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                        <div class="flex items-center gap-4">
-                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/150x150/E61E6E/FFFFFF?text=RL';" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-lg shrink-0 bg-zome-dark">
-                                            <div>
-                                                <h2 class="text-xl font-bold text-white">Renato Leão</h2>
+                                    <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3 sm:gap-4">
+                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/150x150/E61E6E/FFFFFF?text=RL';" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-lg shrink-0 bg-zome-dark">
+                                            <div class="min-w-0">
+                                                <h2 class="text-lg sm:text-xl font-bold text-white truncate">Renato Leão</h2>
                                                 <p class="text-xs text-slate-300 font-medium">Prime Real Estate Advisor • <span class="text-white font-semibold">Zome Portugal</span></p>
-                                                <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-zome-pink hover:text-white transition">
+                                                <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-1.5 sm:mt-2 text-xs font-bold text-zome-pink hover:text-white transition py-1">
                                                     <i class="fa-solid fa-calculator"></i> Request Online Market Valuation <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                                 </a>
                                             </div>
                                         </div>
                                         <div class="flex flex-col text-xs sm:text-right text-slate-300 space-y-1">
-                                            <a href="tel:+351916306106" class="hover:text-zome-pink transition font-semibold text-sm text-white">
+                                            <a href="tel:+351916306106" class="hover:text-zome-pink transition font-semibold text-sm text-white inline-flex sm:justify-end items-center py-0.5">
                                                 <i class="fa-solid fa-phone text-zome-pink mr-1.5"></i> +351 916 306 106
                                             </a>
                                             <span class="text-[10px] text-slate-400">(Call to Portuguese mobile network)</span>
-                                            <a href="mailto:renato.leao@zome.pt" class="hover:text-zome-pink transition">
-                                                <i class="fa-solid fa-envelope text-zome-pink mr-1.5"></i> renato.leao@zome.pt
+                                            <a href="mailto:renato.leao@zome.pt" class="hover:text-zome-pink transition inline-flex sm:justify-end items-center py-0.5 break-all">
+                                                <i class="fa-solid fa-envelope text-zome-pink mr-1.5 shrink-0"></i> renato.leao@zome.pt
                                             </a>
                                         </div>
                                     </div>
@@ -900,29 +900,29 @@
                         title: "Our Commitment",
                         badge: "Positioning",
                         render: () => `
-                            <div class="h-full flex flex-col justify-center items-center text-center p-8 sm:p-16 bg-white relative slide-scroll overflow-y-auto">
-                                <div class="w-16 h-16 rounded-2xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-2xl mb-6">
+                            <div class="min-h-full flex flex-col justify-center items-center text-center p-5 sm:p-12 lg:p-16 bg-white relative">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-xl sm:text-2xl mb-4 sm:mb-6 shrink-0">
                                     <i class="fa-solid fa-handshake-angle"></i>
                                 </div>
-                                <span class="text-xs font-bold uppercase tracking-widest text-zome-pink mb-3">Our Commitment to You</span>
-                                <h2 class="text-3xl sm:text-5xl font-extrabold text-zome-navy max-w-3xl leading-tight mb-6">
+                                <span class="text-xs font-bold uppercase tracking-widest text-zome-pink mb-2 sm:mb-3">Our Commitment to You</span>
+                                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-zome-navy max-w-3xl leading-tight mb-4 sm:mb-6">
                                     Always With You. Because Your Asset Deserves Excellence.
                                 </h2>
-                                <p class="text-slate-600 text-base sm:text-xl max-w-2xl leading-relaxed mb-10">
+                                <p class="text-slate-600 text-sm sm:text-xl max-w-2xl leading-relaxed mb-6 sm:mb-10">
                                     Selling a home isn't just opening doors. It is managing one of your most valuable financial assets. My commitment is to <strong class="text-zome-navy">defend your asking price</strong>, filter out casual lookers, and ensure every step is legally and financially secure.
                                 </p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl w-full text-left">
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-shield-halved text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Uncompromising Price Defense</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl w-full text-left">
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-shield-halved text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Uncompromising Price Defense</span>
                                     </div>
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-user-check text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Pre-Qualified Buyers</span>
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-user-check text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Pre-Qualified Buyers</span>
                                     </div>
-                                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                                        <i class="fa-solid fa-file-signature text-zome-pink text-xl"></i>
-                                        <span class="text-sm font-semibold text-zome-navy">Full Legal Security</span>
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                                        <i class="fa-solid fa-file-signature text-zome-pink text-lg sm:text-xl shrink-0"></i>
+                                        <span class="text-xs sm:text-sm font-semibold text-zome-navy">Full Legal Security</span>
                                     </div>
                                 </div>
                             </div>
@@ -932,48 +932,48 @@
                         title: "The 3 Pillars of Peace of Mind",
                         badge: "Direct Benefits",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
-                                <div class="mb-6">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
+                                <div class="mb-4 sm:mb-6">
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Service Certainty</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">What Do You Gain by Working With Me?</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">We focus on the three outcomes that truly protect your equity and lifestyle.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">What Do You Gain by Working With Me?</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">We focus on the three outcomes that truly protect your equity and lifestyle.</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 my-auto">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-solid fa-chart-line"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Financial Return</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">1. Maximizing Your Sale Value</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">1. Maximizing Your Sale Value</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 We never guess prices. We use real closed-transaction data to position your property at the exact sweet spot that creates buyer competition and avoids unnecessary discounts.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-solid fa-scale-balanced"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Simple</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">2. Zero Bureaucracy & Zero Risk</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">2. Zero Bureaucracy & Zero Risk</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 Forget endless paperwork. A multidisciplinary team (Legal, Procedural, and Financial) handles everything—from energy certificates to buyer bank validation.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
+                                    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-zome-pink/50 transition flex flex-col justify-between">
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg font-bold mb-5">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg font-bold mb-4 sm:mb-5">
                                                 <i class="fa-regular fa-clock"></i>
                                             </div>
                                             <div class="text-xs font-bold text-zome-pink uppercase tracking-wider mb-1">+Happy</div>
-                                            <h3 class="text-xl font-bold text-zome-navy mb-3">3. Your Time & Privacy Protected</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed">
+                                            <h3 class="text-lg sm:text-xl font-bold text-zome-navy mb-2 sm:mb-3">3. Your Time & Privacy Protected</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
                                                 We screen all calls and viewings. Only pre-qualified buyers with verified purchasing power step inside your home, keeping your daily routine uninterrupted.
                                             </p>
                                         </div>
@@ -992,44 +992,44 @@
                             const netAmateur = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(simPropertyValue - amateurLoss);
 
                             return `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Equity Impact</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">What Does Selling Without Professional Strategy Cost?</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Market studies show that unrepresented listings lose an average of <strong>7% to 10%</strong> in value due to listing fatigue and emotional negotiation.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">What Does Selling Without Professional Strategy Cost?</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Market studies show that unrepresented listings lose an average of <strong>7% to 10%</strong> in value due to listing fatigue and emotional negotiation.</p>
                                 </div>
 
-                                <div class="my-auto py-4">
-                                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
-                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                            <label for="price-slider" class="text-sm font-bold text-zome-navy uppercase tracking-wider">Estimated Property Value:</label>
-                                            <span id="sim-display-val" class="text-2xl sm:text-3xl font-extrabold text-zome-pink">${formattedVal}</span>
+                                <div class="my-auto py-3 sm:py-4">
+                                    <div class="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+                                            <label for="price-slider" class="text-xs sm:text-sm font-bold text-zome-navy uppercase tracking-wider">Estimated Property Value:</label>
+                                            <span id="sim-display-val" class="text-xl sm:text-3xl font-extrabold text-zome-pink">${formattedVal}</span>
                                         </div>
-                                        <input id="price-slider" type="range" min="150000" max="2500000" step="25000" value="${simPropertyValue}" oninput="updateSimulator(this.value)" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-zome-pink mb-8">
+                                        <input id="price-slider" type="range" min="150000" max="2500000" step="25000" value="${simPropertyValue}" oninput="updateSimulator(this.value)" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-zome-pink mb-5 sm:mb-8">
 
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            <div class="p-6 rounded-2xl bg-white border border-red-200 shadow-sm">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <span class="text-xs font-bold uppercase tracking-wider text-red-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Private / Unstructured Sale</span>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                                            <div class="p-4 sm:p-6 rounded-2xl bg-white border border-red-200 shadow-sm">
+                                                <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                                                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Private / Unstructured Sale</span>
                                                 </div>
-                                                <div class="text-xs text-slate-500 mb-3">Estimated average loss (-8.5% from listing fatigue & concessions):</div>
-                                                <div id="sim-loss-val" class="text-2xl sm:text-3xl font-extrabold text-red-600 mb-2">- ${formattedLoss}</div>
+                                                <div class="text-xs text-slate-500 mb-2 sm:mb-3">Estimated average loss (-8.5% from listing fatigue & concessions):</div>
+                                                <div id="sim-loss-val" class="text-xl sm:text-3xl font-extrabold text-red-600 mb-2">- ${formattedLoss}</div>
                                                 <div class="text-xs text-slate-600 border-t border-slate-100 pt-2">Estimated realized value: <strong id="sim-amateur-net">${netAmateur}</strong></div>
                                             </div>
 
-                                            <div class="p-6 rounded-2xl bg-zome-navy text-white border-2 border-zome-pink shadow-lg">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <span class="text-xs font-bold uppercase tracking-wider text-zome-pink"><i class="fa-solid fa-shield-check mr-1"></i> Renato Leão Prime Representation</span>
+                                            <div class="p-4 sm:p-6 rounded-2xl bg-zome-navy text-white border-2 border-zome-pink shadow-lg">
+                                                <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                                                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zome-pink"><i class="fa-solid fa-shield-check mr-1"></i> Renato Leão Prime Representation</span>
                                                 </div>
-                                                <div class="text-xs text-slate-300 mb-3">Objective: Protect and maximize true market value:</div>
-                                                <div id="sim-prime-val" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">${formattedVal}</div>
+                                                <div class="text-xs text-slate-300 mb-2 sm:mb-3">Objective: Protect and maximize true market value:</div>
+                                                <div id="sim-prime-val" class="text-xl sm:text-3xl font-extrabold text-white mb-2">${formattedVal}</div>
                                                 <div class="text-xs text-slate-300 border-t border-white/15 pt-2">Includes <strong class="text-zome-pink">50/50 Co-Brokerage</strong> + Pre-Qualified Buyers</div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="text-xs text-slate-500 text-center">
+                                <div class="text-[11px] sm:text-xs text-slate-500 text-center mt-2">
                                     *Illustrative simulation based on average price realization spreads between professionally positioned listings vs. unmanaged market exposure.
                                 </div>
                             </div>
@@ -1040,48 +1040,48 @@
                         title: "The Safe Sale Roadmap",
                         badge: "Bulletproof Process",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Total Control</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">From First Contact to Closing Deed: Everything Under Control</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Most deals fall through due to legal oversights or unverified buyer financing. With us, every stage is safeguarded by specialists:</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">From First Contact to Closing Deed: Everything Under Control</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Most deals fall through due to legal oversights or unverified buyer financing. With us, every stage is safeguarded by specialists:</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 my-auto py-4">
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-navy text-white font-bold flex items-center justify-center shrink-0">01</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">01</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Preparation & Valuation</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Comparative market study, tailored marketing plan, and full legal document audit (Energy Certificate, Land Registry, Habitation License).</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Preparation & Valuation</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Comparative market study, tailored marketing plan, and full legal document audit (Energy Certificate, Land Registry, Habitation License).</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink text-white font-bold flex items-center justify-center shrink-0">02</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink text-white font-bold text-sm flex items-center justify-center shrink-0">02</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Strict Buyer Qualification</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Upfront financial screening of all prospects via our credit department — zero "real estate tourism" viewings.</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Strict Buyer Qualification</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Upfront financial screening of all prospects via our credit department — zero "real estate tourism" viewings.</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink text-white font-bold flex items-center justify-center shrink-0">03</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink text-white font-bold text-sm flex items-center justify-center shrink-0">03</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Negotiation & Promissory Contract</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Uncompromising defense of your price, legally airtight Promissory Contract (CPCV) drafting, and mortgage release management.</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Negotiation & Promissory Contract</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Uncompromising defense of your price, legally airtight Promissory Contract (CPCV) drafting, and mortgage release management.</p>
                                         </div>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-4 items-start">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-navy text-white font-bold flex items-center justify-center shrink-0">04</div>
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex gap-3.5 sm:gap-4 items-start">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">04</div>
                                         <div>
-                                            <h3 class="font-bold text-zome-navy text-lg">Tax Guidance & Final Deed</h3>
-                                            <p class="text-sm text-slate-600 mt-1">Support with capital gains tax calculations, scheduling, and guaranteed presence by your side on closing day.</p>
+                                            <h3 class="font-bold text-zome-navy text-base sm:text-lg">Tax Guidance & Final Deed</h3>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Support with capital gains tax calculations, scheduling, and guaranteed presence by your side on closing day.</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="bg-zome-navy text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                                <div class="bg-zome-navy text-white rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs mt-2">
                                     <span class="font-bold text-zome-pink uppercase tracking-wider"><i class="fa-solid fa-users-gear mr-1.5"></i> Specialists at your service:</span>
                                     <div class="flex flex-wrap gap-2 sm:gap-4 text-slate-200">
                                         <span>• Legal</span>
@@ -1098,14 +1098,14 @@
                         title: "Renato Leão's Action Plan",
                         badge: "5-Step Method",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-10 bg-white slide-scroll overflow-y-auto">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 bg-white">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
                                     <div>
                                         <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Advisor Certainty</span>
-                                        <h2 class="text-2xl sm:text-3xl font-extrabold text-zome-navy mt-0.5">My 5-Step Action Plan to Sell Your Home</h2>
+                                        <h2 class="text-xl sm:text-3xl font-extrabold text-zome-navy mt-0.5">My 5-Step Action Plan to Sell Your Home</h2>
                                     </div>
-                                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
-                                        <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/100x100/14233C/FFFFFF?text=RL';" class="w-10 h-10 rounded-full object-cover object-top border border-zome-pink shrink-0">
+                                    <div class="flex items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 self-start sm:self-auto">
+                                        <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/100x100/14233C/FFFFFF?text=RL';" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover object-top border border-zome-pink shrink-0">
                                         <div class="text-xs">
                                             <div class="font-bold text-zome-navy">Renato Leão</div>
                                             <div class="text-slate-500">Prime Real Estate Advisor</div>
@@ -1113,26 +1113,26 @@
                                     </div>
                                 </div>
 
-                                <div class="space-y-3 my-auto py-2">
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">1. VALUATION</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">No Guesswork:</strong> Detailed comparative study of sold and active properties in your area to set the optimal price that maximizes your return.</p>
+                                <div class="space-y-2.5 sm:space-y-3 my-auto py-3">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">1. VALUATION</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">No Guesswork:</strong> Detailed comparative study of sold and active properties in your area to set the optimal price that maximizes your return.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-xs shrink-0 mt-0.5">2. PREPARATION</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Unforgettable First Impression:</strong> Professional photography and staging advice to make your home stand out from the competition.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">2. PREPARATION</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Unforgettable First Impression:</strong> Professional photography and staging advice to make your home stand out from the competition.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">3. EXPOSURE</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">50/50 Open Co-Brokerage:</strong> Promotion on top portals plus 50/50 commission sharing with all licensed agencies, at zero extra cost to you.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">3. EXPOSURE</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">50/50 Open Co-Brokerage:</strong> Promotion on top portals plus 50/50 commission sharing with all licensed agencies, at zero extra cost to you.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-xs shrink-0 mt-0.5">4. SELECTION</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Approved Buyers:</strong> Our bank-recognized mortgage brokerage team secures buyer financing swiftly and reliably.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-pink text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">4. SELECTION</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Approved Buyers:</strong> Our bank-recognized mortgage brokerage team secures buyer financing swiftly and reliably.</p>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-xs shrink-0 mt-0.5">5. ADVISORY</span>
-                                        <p class="text-sm text-slate-700"><strong class="text-zome-navy">Constant Feedback:</strong> Regular updates on your preferred schedule, featuring post-viewing reports and ongoing market insights.</p>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                                        <span class="px-2.5 py-1 rounded-lg bg-zome-navy text-white font-bold text-[11px] sm:text-xs shrink-0 self-start">5. ADVISORY</span>
+                                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-zome-navy">Constant Feedback:</strong> Regular updates on your preferred schedule, featuring post-viewing reports and ongoing market insights.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1142,24 +1142,24 @@
                         title: "High-Conversion Marketing",
                         badge: "Maximum Visibility",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Promotion Strategy</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Maximum Visibility Where Qualified Buyers Look</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">We combine global digital reach with high-impact local neighborhood activation.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Maximum Visibility Where Qualified Buyers Look</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">We combine global digital reach with high-impact local neighborhood activation.</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto py-4">
-                                    <div class="rounded-2xl bg-zome-navy text-white p-8 flex flex-col justify-between relative overflow-hidden">
-                                        <div class="absolute -right-10 -bottom-10 text-white/5 text-9xl pointer-events-none">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 my-auto py-3 sm:py-4">
+                                    <div class="rounded-2xl bg-zome-navy text-white p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="absolute -right-10 -bottom-10 text-white/5 text-8xl sm:text-9xl pointer-events-none">
                                             <i class="fa-solid fa-globe"></i>
                                         </div>
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-xl mb-6">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-pink text-white flex items-center justify-center text-lg sm:text-xl mb-4 sm:mb-6">
                                                 <i class="fa-solid fa-laptop-house"></i>
                                             </div>
-                                            <h3 class="text-2xl font-bold mb-3">Precision Digital Marketing</h3>
-                                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                            <h3 class="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Precision Digital Marketing</h3>
+                                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
                                                 Today, over 90% of buyers begin their search online. Your property receives immediate priority placement across leading national and international portals.
                                             </p>
                                         </div>
@@ -1170,16 +1170,16 @@
                                         </ul>
                                     </div>
 
-                                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-8 flex flex-col justify-between relative overflow-hidden">
-                                        <div class="absolute -right-10 -bottom-10 text-zome-navy/5 text-9xl pointer-events-none">
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="absolute -right-10 -bottom-10 text-zome-navy/5 text-8xl sm:text-9xl pointer-events-none">
                                             <i class="fa-solid fa-map-location-dot"></i>
                                         </div>
                                         <div>
-                                            <div class="w-12 h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-xl mb-6">
+                                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg sm:text-xl mb-4 sm:mb-6">
                                                 <i class="fa-solid fa-bullhorn"></i>
                                             </div>
-                                            <h3 class="text-2xl font-bold text-zome-navy mb-3">Hyper-Local Proximity Marketing</h3>
-                                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                            <h3 class="text-xl sm:text-2xl font-bold text-zome-navy mb-2 sm:mb-3">Hyper-Local Proximity Marketing</h3>
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
                                                 Many buyers already live or work nearby, or want family close by. We actively engage the surrounding community.
                                             </p>
                                         </div>
@@ -1197,40 +1197,40 @@
                         title: "The Power of Co-Brokerage",
                         badge: "50/50 Open Network",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div class="text-center max-w-3xl mx-auto">
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Full Market Exposure</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">Your Home Exposed to the Entire Market, With One Single Point of Contact</h2>
-                                    <p class="text-slate-600 text-sm sm:text-base mt-3">
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">Your Home Exposed to the Entire Market, With One Single Point of Contact</h2>
+                                    <p class="text-slate-600 text-xs sm:text-base mt-2 sm:mt-3">
                                         Entrusting me with an exclusive listing <strong class="text-zome-navy">doesn't close doors — it opens all of them</strong>. We share commissions 50/50 with every real estate agency.
                                     </p>
                                 </div>
 
-                                <div class="my-auto py-4 flex flex-col items-center justify-center">
-                                    <div class="relative w-full max-w-3xl bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col items-center">
-                                        <div class="bg-zome-navy text-white px-6 py-4 rounded-2xl shadow-xl border-2 border-zome-pink text-center mb-6 z-10">
-                                            <div class="text-xs uppercase tracking-widest text-zome-pink font-bold">Single Point of Control</div>
-                                            <div class="text-lg sm:text-xl font-extrabold mt-0.5">Renato Leão • Zome Portugal</div>
+                                <div class="my-auto py-3 sm:py-4 flex flex-col items-center justify-center">
+                                    <div class="relative w-full max-w-3xl bg-slate-50 rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-8 flex flex-col items-center">
+                                        <div class="bg-zome-navy text-white px-5 sm:px-6 py-3 sm:py-4 rounded-2xl shadow-xl border-2 border-zome-pink text-center mb-4 sm:mb-6 z-10 w-full sm:w-auto">
+                                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-zome-pink font-bold">Single Point of Control</div>
+                                            <div class="text-base sm:text-xl font-extrabold mt-0.5">Renato Leão • Zome Portugal</div>
                                         </div>
 
-                                        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Active Co-Brokerage Across All Market Networks (Including High-End & Luxury):</div>
-                                        <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
-                                            <span class="px-3.5 py-1.5 rounded-full bg-zome-navy text-white border border-zome-pink text-xs font-bold shadow-sm">Zome Luxury</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">JLL</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Dils</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Savills</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Sotheby's</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Christie's</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">RE/MAX</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">Century 21</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">ERA Real Estate</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">KW Portugal</span>
-                                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">+ All Licensed Agencies</span>
+                                        <div class="text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">Active Co-Brokerage Across All Market Networks (Including High-End & Luxury):</div>
+                                        <div class="flex flex-wrap justify-center gap-1.5 sm:gap-3">
+                                            <span class="px-3 py-1 rounded-full bg-zome-navy text-white border border-zome-pink text-[11px] sm:text-xs font-bold shadow-sm">Zome Luxury</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">JLL</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Dils</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Savills</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Sotheby's</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Christie's</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">RE/MAX</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">Century 21</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">ERA Real Estate</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">KW Portugal</span>
+                                            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm">+ All Licensed Agencies</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="bg-zome-pink/10 border border-zome-pink/20 rounded-xl p-4 text-center text-sm text-zome-navy">
+                                <div class="bg-zome-pink/10 border border-zome-pink/20 rounded-xl p-3.5 sm:p-4 text-center text-xs sm:text-sm text-zome-navy mt-2">
                                     <strong>Your advantage:</strong> Thousands of agents bringing buyers to your property, while only <strong>one dedicated advisor</strong> filters, negotiates, and protects your best interests.
                                 </div>
                             </div>
@@ -1240,52 +1240,52 @@
                         title: "Our Network Strength in Numbers",
                         badge: "Proven Scale",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-zome-navy text-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-zome-navy text-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Scale & Performance</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Our Strength in Numbers: Results Speak Louder.</h2>
-                                    <p class="text-slate-300 text-sm sm:text-base mt-2">Nearly 20 years of market leadership powered by Portugal's most advanced real estate technology.</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold mt-1">Our Strength in Numbers: Results Speak Louder.</h2>
+                                    <p class="text-slate-300 text-xs sm:text-base mt-1.5 sm:mt-2">Nearly 20 years of market leadership powered by Portugal's most advanced real estate technology.</p>
                                 </div>
 
-                                <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 my-auto py-4">
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">20,528</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Satisfied Clients</div>
-                                        <p class="text-xs text-slate-400 mt-1">Families who entrusted their property assets to our team.</p>
+                                <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">20,528</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Satisfied Clients</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Families who entrusted their property assets to our team.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-white">+2,135</div>
-                                        <div class="text-sm font-semibold text-zome-pink mt-1">Network Associates</div>
-                                        <p class="text-xs text-slate-400 mt-1">A collaborative community working in synergy.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-white">+2,135</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-zome-pink mt-1">Network Associates</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">A collaborative community working in synergy.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">1,672</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Real Estate Advisors</div>
-                                        <p class="text-xs text-slate-400 mt-1">Actively matching qualified buyers with your property.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">1,672</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Real Estate Advisors</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Actively matching qualified buyers with your property.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-white">60</div>
-                                        <div class="text-sm font-semibold text-zome-pink mt-1">Contracts Signed Daily</div>
-                                        <p class="text-xs text-slate-400 mt-1">Consistent daily pace of successfully closed transactions.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-white">60</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-zome-pink mt-1">Contracts Signed Daily</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Consistent daily pace of successfully closed transactions.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
-                                        <div class="text-3xl sm:text-4xl font-extrabold text-zome-pink">56</div>
-                                        <div class="text-sm font-semibold text-white mt-1">Real Estate Hubs</div>
-                                        <p class="text-xs text-slate-400 mt-1">Modern, agile offices expanding across Portugal & Spain.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="text-2xl sm:text-4xl font-extrabold text-zome-pink">56</div>
+                                        <div class="text-xs sm:text-sm font-semibold text-white mt-1">Real Estate Hubs</div>
+                                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Modern, agile offices expanding across Portugal & Spain.</p>
                                     </div>
 
-                                    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-zome-pink to-pink-600 text-white flex flex-col justify-center">
-                                        <div class="text-3xl sm:text-4xl font-extrabold">1</div>
-                                        <div class="text-base font-bold mt-1">Unique Opportunity</div>
-                                        <p class="text-xs text-white/90 mt-1">To sell your property under the best market conditions.</p>
+                                    <div class="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-zome-pink to-pink-600 text-white flex flex-col justify-center">
+                                        <div class="text-2xl sm:text-4xl font-extrabold">1</div>
+                                        <div class="text-sm sm:text-base font-bold mt-1">Unique Opportunity</div>
+                                        <p class="text-[11px] sm:text-xs text-white/90 mt-1">To sell your property under the best market conditions.</p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-t border-white/10 pt-3 mt-2">
                                     <span>Hub Locations: <strong class="text-white">zome.to/hubs</strong></span>
                                     <span class="text-zome-pink font-semibold">Solidity • Innovation • Results</span>
                                 </div>
@@ -1296,53 +1296,53 @@
                         title: "Quick Value-Boosting Guide",
                         badge: "Viewing Preparation",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-6 sm:p-12 bg-white slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-widest text-zome-pink">Practical Advisory</span>
-                                    <h2 class="text-2xl sm:text-4xl font-extrabold text-zome-navy mt-1">How to Prepare Your Home to Captivate Buyers</h2>
-                                    <p class="text-slate-500 text-sm sm:text-base mt-2">Simple details that elevate perceived value and accelerate buying decisions:</p>
+                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zome-navy mt-1">How to Prepare Your Home to Captivate Buyers</h2>
+                                    <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">Simple details that elevate perceived value and accelerate buying decisions:</p>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-4">
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 my-auto py-3 sm:py-4">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-wind"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">1. Air & Ventilate</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">1. Air & Ventilate</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Open windows 30 minutes prior to viewings to refresh the air and create an immediate sense of freshness.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-sparkles"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">2. Spotless & Tidy</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">2. Spotless & Tidy</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Clear kitchen countertops and bathroom vanities convey spaciousness, cleanliness, and care.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-regular fa-lightbulb"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">3. Warm Lighting</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">3. Warm Lighting</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Open all blinds and turn on interior lights—even during daytime—to eliminate shadows and brighten rooms.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                        <div class="w-10 h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-lg mb-3">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-pink/10 text-zome-pink flex items-center justify-center text-base sm:text-lg mb-2.5 sm:mb-3">
                                             <i class="fa-solid fa-box-archive"></i>
                                         </div>
-                                        <h3 class="font-bold text-zome-navy mb-1">4. Depersonalize</h3>
+                                        <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">4. Depersonalize</h3>
                                         <p class="text-xs text-slate-600 leading-relaxed">Store away personal photos and valuables so buyers can effortlessly picture themselves living there.</p>
                                     </div>
 
-                                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sm:col-span-2 lg:col-span-2 flex flex-col justify-center">
-                                        <div class="flex items-start gap-4">
-                                            <div class="w-10 h-10 rounded-xl bg-zome-navy text-white flex items-center justify-center text-lg shrink-0">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sm:col-span-2 lg:col-span-2 flex flex-col justify-center">
+                                        <div class="flex items-start gap-3 sm:gap-4">
+                                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zome-navy text-white flex items-center justify-center text-base sm:text-lg shrink-0">
                                                 <i class="fa-solid fa-paw"></i>
                                             </div>
                                             <div>
-                                                <h3 class="font-bold text-zome-navy mb-1">5. Comfort During Viewings (Pets)</h3>
+                                                <h3 class="font-bold text-zome-navy text-sm sm:text-base mb-1">5. Comfort During Viewings (Pets)</h3>
                                                 <p class="text-xs text-slate-600 leading-relaxed">To ensure prospective buyers stay fully focused on your property's features and feel completely at ease, we recommend keeping pets away during scheduled viewings whenever possible.</p>
                                             </div>
                                         </div>
@@ -1355,33 +1355,33 @@
                         title: "Social Proof & Testimonial",
                         badge: "Verified Clients",
                         render: () => `
-                            <div class="h-full flex flex-col justify-center items-center p-6 sm:p-14 bg-slate-50 relative slide-scroll overflow-y-auto">
-                                <div class="max-w-3xl w-full bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/80 relative">
-                                    <div class="w-14 h-14 rounded-2xl bg-zome-pink text-white flex items-center justify-center text-2xl absolute -top-7 left-8 shadow-lg">
+                            <div class="min-h-full flex flex-col justify-center items-center p-5 sm:p-10 lg:p-14 bg-slate-50 relative">
+                                <div class="max-w-3xl w-full bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-12 shadow-lg sm:shadow-xl border border-slate-200/80 relative mt-4 sm:mt-0">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-zome-pink text-white flex items-center justify-center text-lg sm:text-2xl absolute -top-6 sm:-top-7 left-6 sm:left-8 shadow-lg">
                                         <i class="fa-solid fa-quote-left"></i>
                                     </div>
 
-                                    <div class="mt-4">
-                                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                                    <div class="mt-3 sm:mt-4">
+                                        <div class="flex flex-wrap items-center gap-1 text-amber-400 text-xs sm:text-sm mb-3 sm:mb-4">
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
                                             <i class="fa-solid fa-star"></i>
-                                            <span class="text-xs text-slate-400 font-medium ml-2">Verified Client Experience</span>
+                                            <span class="text-xs text-slate-400 font-medium ml-1 sm:ml-2">Verified Client Experience</span>
                                         </div>
 
-                                        <blockquote class="text-slate-700 text-base sm:text-xl leading-relaxed italic font-medium mb-8">
+                                        <blockquote class="text-slate-700 text-sm sm:text-xl leading-relaxed italic font-medium mb-6 sm:mb-8">
                                             "Wonderful people and outstanding professionals who surprised us by making everything so simple and pleasant. There was so much paperwork and steps we didn't even know existed that without them by our side it would have been impossible. We are deeply grateful for how smoothly they handled our transaction and the constant updates that kept us calm throughout."
                                         </blockquote>
 
-                                        <div class="flex items-center justify-between border-t border-slate-100 pt-6">
-                                            <div class="flex items-center gap-4">
-                                                <div class="w-12 h-12 rounded-full bg-zome-navy text-white font-bold flex items-center justify-center">
+                                        <div class="flex items-center justify-between border-t border-slate-100 pt-4 sm:pt-6">
+                                            <div class="flex items-center gap-3 sm:gap-4">
+                                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zome-navy text-white font-bold text-sm flex items-center justify-center shrink-0">
                                                     HF
                                                 </div>
                                                 <div>
-                                                    <div class="font-bold text-zome-navy text-base">Helena Faria</div>
+                                                    <div class="font-bold text-zome-navy text-sm sm:text-base">Helena Faria</div>
                                                     <div class="text-xs text-slate-500">Teacher, Porto</div>
                                                 </div>
                                             </div>
@@ -1398,48 +1398,48 @@
                         title: "Next Step (Direct Close)",
                         badge: "Let's Get Started?",
                         render: () => `
-                            <div class="h-full flex flex-col justify-between p-8 sm:p-14 bg-zome-navy text-white relative overflow-hidden slide-scroll overflow-y-auto">
+                            <div class="min-h-full flex flex-col justify-between p-5 sm:p-10 lg:p-14 bg-zome-navy text-white relative overflow-x-hidden">
                                 <div class="absolute right-0 bottom-0 w-96 h-96 bg-zome-pink/20 rounded-full blur-3xl pointer-events-none"></div>
 
                                 <div class="max-w-3xl z-10">
-                                    <span class="inline-block px-3 py-1 rounded-full bg-zome-pink text-white text-xs font-bold uppercase tracking-wider mb-4">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-zome-pink text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
                                         Smart Decision
                                     </span>
-                                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+                                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-3 sm:mb-4">
                                         Shall We Put This Plan Into Action?
                                     </h2>
-                                    <p class="text-slate-300 text-base sm:text-xl leading-relaxed">
+                                    <p class="text-slate-300 text-sm sm:text-xl leading-relaxed">
                                         The next step is simple: we validate the comparative market valuation for your property, finalize the launch strategy, and start working to achieve the best possible result.
                                     </p>
                                 </div>
 
-                                <div class="my-auto py-6 z-10">
-                                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                                        <div class="flex items-center gap-5">
-                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/200x200/E61E6E/FFFFFF?text=RL';" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-xl shrink-0 bg-zome-dark">
-                                            <div>
-                                                <h3 class="text-2xl font-bold text-white">Renato Leão</h3>
-                                                <p class="text-sm text-zome-pink font-semibold">Prime Real Estate Advisor • <span class="text-white">Zome Portugal</span></p>
-                                                <div class="mt-3 space-y-1 text-sm text-slate-200">
-                                                    <div><i class="fa-solid fa-phone text-zome-pink w-5"></i> <strong>+351 916 306 106</strong> <span class="text-xs text-slate-400">(PT Mobile Network)</span></div>
-                                                    <div><i class="fa-solid fa-envelope text-zome-pink w-5"></i> renato.leao@zome.pt</div>
-                                                    <div><i class="fa-solid fa-globe text-zome-pink w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
+                                <div class="my-auto py-4 sm:py-6 z-10">
+                                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl sm:rounded-3xl p-4 sm:p-8 max-w-4xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6">
+                                        <div class="flex items-center gap-3.5 sm:gap-5 min-w-0 w-full md:w-auto">
+                                            <img src="https://profiles-app.zome.pt/thumbs/600/imgPerfil16711_20261007174424.png" alt="Renato Leão" onerror="this.onerror=null; this.src='https://placehold.co/200x200/E61E6E/FFFFFF?text=RL';" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-zome-pink shadow-xl shrink-0 bg-zome-dark">
+                                            <div class="min-w-0 flex-1">
+                                                <h3 class="text-lg sm:text-2xl font-bold text-white truncate">Renato Leão</h3>
+                                                <p class="text-xs sm:text-sm text-zome-pink font-semibold">Prime Real Estate Advisor • <span class="text-white">Zome Portugal</span></p>
+                                                <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-slate-200">
+                                                    <div><i class="fa-solid fa-phone text-zome-pink w-4 sm:w-5"></i> <strong>+351 916 306 106</strong> <span class="text-[11px] text-slate-400">(PT Mobile Network)</span></div>
+                                                    <div class="break-all"><i class="fa-solid fa-envelope text-zome-pink w-4 sm:w-5"></i> renato.leao@zome.pt</div>
+                                                    <div class="break-all"><i class="fa-solid fa-globe text-zome-pink w-4 sm:w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="flex flex-col gap-2 w-full md:w-auto shrink-0">
-                                            <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-3 rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-bold text-sm text-center shadow-lg shadow-zome-pink/30 transition flex items-center justify-center gap-2">
+                                            <a href="https://www.zome.pt/pt/renato-leao-U11279/vender" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-bold text-xs sm:text-sm text-center shadow-lg shadow-zome-pink/30 transition flex items-center justify-center gap-2">
                                                 <i class="fa-solid fa-house-circle-check"></i> Request Free Valuation
                                             </a>
-                                            <a href="https://wa.me/351916306106?text=Hello%20Renato%2C%20I%20would%20like%20to%20schedule%20a%20valuation%20for%20selling%20my%20property." target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2">
+                                            <a href="https://wa.me/351916306106?text=Hello%20Renato%2C%20I%20would%20like%20to%20schedule%20a%20valuation%20for%20selling%20my%20property." target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-5 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2">
                                                 <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
                                             </a>
                                             <div class="grid grid-cols-2 gap-2">
-                                                <button onclick="downloadVCard()" class="px-3 py-2 rounded-xl bg-white text-zome-navy hover:bg-slate-100 font-bold text-xs text-center shadow transition flex items-center justify-center gap-1.5">
+                                                <button onclick="downloadVCard()" class="px-3 py-2.5 min-h-[40px] rounded-xl bg-white text-zome-navy hover:bg-slate-100 font-bold text-xs text-center shadow transition flex items-center justify-center gap-1.5">
                                                     <i class="fa-solid fa-address-card text-zome-pink"></i> Save vCard
                                                 </button>
-                                                <button onclick="copyContacts()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs text-center border border-white/15 transition flex items-center justify-center gap-1.5">
+                                                <button onclick="copyContacts()" class="px-3 py-2.5 min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs text-center border border-white/15 transition flex items-center justify-center gap-1.5">
                                                     <i class="fa-regular fa-copy"></i> Copy
                                                 </button>
                                             </div>
@@ -1447,7 +1447,7 @@
                                     </div>
                                 </div>
 
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-4 z-10 gap-2">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-3 sm:pt-4 z-10 gap-1.5 sm:gap-2">
                                     <span class="font-bold text-white text-sm">Always With You.</span>
                                     <span>Renato Leão • +Support • +Simple • +Happy</span>
                                 </div>
@@ -1525,8 +1525,8 @@
 
             totalSlidesNum.textContent = totalSlides;
 
-            // Inject content with entrance animation
-            slideContainer.innerHTML = `<div class="w-full h-full slide-enter">${slide.render()}</div>`;
+            // Inject content with entrance animation and independent scroll wrapper for mobile/tablet
+            slideContainer.innerHTML = `<div class="w-full h-full overflow-y-auto slide-scroll slide-enter">${slide.render()}</div>`;
 
             // Update UI counters & progress
             currentSlideNum.textContent = currentSlide + 1;
