@@ -120,7 +120,7 @@
     </main>
 
     <!-- Bottom Controls Bar -->
-    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 z-30 shrink-0 relative">
+    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 z-40 shrink-0 relative">
         <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-500 min-w-0">
             <span class="font-bold text-zome-navy truncate">Renato Leão</span>
             <span class="hidden lg:inline">• +351 916 306 106</span>
@@ -131,15 +131,15 @@
             </a>
         </div>
 
-        <!-- Navigation Buttons -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button id="prev-btn" type="button" class="px-3 sm:px-4 py-2 min-h-[42px] rounded-xl border border-slate-300 text-zome-navy font-semibold text-xs sm:text-sm active:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 sm:gap-2 touch-manipulation select-none cursor-pointer">
-                <i class="fa-solid fa-arrow-left pointer-events-none"></i>
+        <!-- Navigation Buttons (Full-area touch targets for Mobile & iPad) -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 relative z-50">
+            <button id="prev-btn" type="button" onclick="prevSlide()" aria-label="Anterior" class="px-4 sm:px-5 py-3 min-h-[48px] min-w-[54px] sm:min-w-[120px] rounded-xl border-2 border-slate-300 bg-white text-zome-navy font-bold text-xs sm:text-sm active:scale-95 active:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center justify-center gap-2 touch-manipulation select-none cursor-pointer">
+                <i class="fa-solid fa-arrow-left text-sm pointer-events-none"></i>
                 <span id="btn-prev-text" class="hidden sm:inline pointer-events-none">Anterior</span>
             </button>
-            <button id="next-btn" type="button" class="px-4 sm:px-5 py-2 min-h-[42px] rounded-xl bg-zome-pink active:bg-zome-pinkHover text-white font-semibold text-xs sm:text-sm shadow-md shadow-zome-pink/25 transition flex items-center gap-1.5 sm:gap-2 touch-manipulation select-none cursor-pointer">
+            <button id="next-btn" type="button" onclick="nextSlide()" aria-label="Seguinte" class="px-5 sm:px-6 py-3 min-h-[48px] min-w-[116px] sm:min-w-[136px] rounded-xl bg-zome-pink active:scale-95 active:bg-zome-pinkHover text-white font-bold text-xs sm:text-sm shadow-md shadow-zome-pink/25 transition flex items-center justify-center gap-2 touch-manipulation select-none cursor-pointer">
                 <span id="btn-next-text" class="pointer-events-none">Seguinte</span>
-                <i class="fa-solid fa-arrow-right pointer-events-none"></i>
+                <i class="fa-solid fa-arrow-right text-sm pointer-events-none"></i>
             </button>
         </div>
 
@@ -1542,26 +1542,11 @@
             // Update buttons
             prevBtn.disabled = currentSlide === 0;
             if (currentSlide === totalSlides - 1) {
-                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.restartBtn}</span> <i class="fa-solid fa-rotate-left pointer-events-none"></i>`;
+                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.restartBtn}</span> <i class="fa-solid fa-rotate-left text-sm pointer-events-none"></i>`;
             } else {
-                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.nextBtn}</span> <i class="fa-solid fa-arrow-right pointer-events-none"></i>`;
+                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.nextBtn}</span> <i class="fa-solid fa-arrow-right text-sm pointer-events-none"></i>`;
             }
         }
-
-        let lastNavTimestamp = 0;
-        function handleNavAction(action, e) {
-            if (e && e.cancelable) e.preventDefault();
-            const now = Date.now();
-            if (now - lastNavTimestamp < 250) return;
-            lastNavTimestamp = now;
-            action();
-        }
-
-        prevBtn.addEventListener('touchend', (e) => handleNavAction(prevSlide, e), { passive: false });
-        prevBtn.addEventListener('click', (e) => handleNavAction(prevSlide, e));
-
-        nextBtn.addEventListener('touchend', (e) => handleNavAction(nextSlide, e), { passive: false });
-        nextBtn.addEventListener('click', (e) => handleNavAction(nextSlide, e));
 
         function nextSlide() {
             const totalSlides = content[currentLang].slides.length;
