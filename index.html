@@ -120,7 +120,7 @@
     </main>
 
     <!-- Bottom Controls Bar -->
-    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 z-20 shrink-0">
+    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 z-30 shrink-0 relative">
         <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-500 min-w-0">
             <span class="font-bold text-zome-navy truncate">Renato Leão</span>
             <span class="hidden lg:inline">• +351 916 306 106</span>
@@ -133,13 +133,13 @@
 
         <!-- Navigation Buttons -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button id="prev-btn" onclick="prevSlide()" class="px-3 sm:px-4 py-2 min-h-[40px] rounded-xl border border-slate-300 text-zome-navy font-semibold text-xs sm:text-sm hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 sm:gap-2">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span id="btn-prev-text" class="hidden sm:inline">Anterior</span>
+            <button id="prev-btn" type="button" class="px-3 sm:px-4 py-2 min-h-[42px] rounded-xl border border-slate-300 text-zome-navy font-semibold text-xs sm:text-sm active:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 sm:gap-2 touch-manipulation select-none cursor-pointer">
+                <i class="fa-solid fa-arrow-left pointer-events-none"></i>
+                <span id="btn-prev-text" class="hidden sm:inline pointer-events-none">Anterior</span>
             </button>
-            <button id="next-btn" onclick="nextSlide()" class="px-4 sm:px-5 py-2 min-h-[40px] rounded-xl bg-zome-pink hover:bg-zome-pinkHover text-white font-semibold text-xs sm:text-sm shadow-md shadow-zome-pink/25 transition flex items-center gap-1.5 sm:gap-2">
-                <span id="btn-next-text">Seguinte</span>
-                <i class="fa-solid fa-arrow-right"></i>
+            <button id="next-btn" type="button" class="px-4 sm:px-5 py-2 min-h-[42px] rounded-xl bg-zome-pink active:bg-zome-pinkHover text-white font-semibold text-xs sm:text-sm shadow-md shadow-zome-pink/25 transition flex items-center gap-1.5 sm:gap-2 touch-manipulation select-none cursor-pointer">
+                <span id="btn-next-text" class="pointer-events-none">Seguinte</span>
+                <i class="fa-solid fa-arrow-right pointer-events-none"></i>
             </button>
         </div>
 
@@ -154,6 +154,14 @@
 
     <!-- Overview Modal (Slide Index) -->
     <div id="overview-modal" class="fixed inset-0 bg-zome-dark/95 backdrop-blur-sm z-50 hidden flex-col p-4 sm:p-10 overflow-y-auto slide-scroll">
+        <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+            <div>
+                <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white">Índice da Apresentação</h2>
+                <p id="modal-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">Selecione um slide para navegar diretamente</p>
+            </div>
+            <button onclick="toggleOverview(false)" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-zome-pink text-white flex items-center justify-center transition shrink-0" aria-label="Fechar índice">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
         </div>
         <div id="overview-grid" class="max-w-6xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Populated by JS -->
@@ -782,7 +790,6 @@
                                                 <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-slate-200">
                                                     <div><i class="fa-solid fa-phone text-zome-pink w-4 sm:w-5"></i> <strong>+351 916 306 106</strong> <span class="text-[11px] text-slate-400">(Rede móvel nacional)</span></div>
                                                     <div class="break-all"><i class="fa-solid fa-envelope text-zome-pink w-4 sm:w-5"></i> renato.leao@zome.pt</div>
-                                                    <div class="break-all"><i class="fa-solid fa-globe text-zome-pink w-4 sm:w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1423,7 +1430,6 @@
                                                 <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-slate-200">
                                                     <div><i class="fa-solid fa-phone text-zome-pink w-4 sm:w-5"></i> <strong>+351 916 306 106</strong> <span class="text-[11px] text-slate-400">(PT Mobile Network)</span></div>
                                                     <div class="break-all"><i class="fa-solid fa-envelope text-zome-pink w-4 sm:w-5"></i> renato.leao@zome.pt</div>
-                                                    <div class="break-all"><i class="fa-solid fa-globe text-zome-pink w-4 sm:w-5"></i> www.zome.pt/pt/renato-leao-U11279/vender</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1536,11 +1542,26 @@
             // Update buttons
             prevBtn.disabled = currentSlide === 0;
             if (currentSlide === totalSlides - 1) {
-                nextBtn.innerHTML = `<span>${langData.ui.restartBtn}</span> <i class="fa-solid fa-rotate-left"></i>`;
+                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.restartBtn}</span> <i class="fa-solid fa-rotate-left pointer-events-none"></i>`;
             } else {
-                nextBtn.innerHTML = `<span>${langData.ui.nextBtn}</span> <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.innerHTML = `<span class="pointer-events-none">${langData.ui.nextBtn}</span> <i class="fa-solid fa-arrow-right pointer-events-none"></i>`;
             }
         }
+
+        let lastNavTimestamp = 0;
+        function handleNavAction(action, e) {
+            if (e && e.cancelable) e.preventDefault();
+            const now = Date.now();
+            if (now - lastNavTimestamp < 250) return;
+            lastNavTimestamp = now;
+            action();
+        }
+
+        prevBtn.addEventListener('touchend', (e) => handleNavAction(prevSlide, e), { passive: false });
+        prevBtn.addEventListener('click', (e) => handleNavAction(prevSlide, e));
+
+        nextBtn.addEventListener('touchend', (e) => handleNavAction(nextSlide, e), { passive: false });
+        nextBtn.addEventListener('click', (e) => handleNavAction(nextSlide, e));
 
         function nextSlide() {
             const totalSlides = content[currentLang].slides.length;
@@ -1676,26 +1697,32 @@
 
         // Touch Swipe Support for Mobile/Tablet
         let touchStartX = 0;
-        let touchEndX = 0;
+        let touchStartY = 0;
+        let ignoreSwipe = false;
 
         slideContainer.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
+            const target = e.target;
+            ignoreSwipe = Boolean(target.closest('input, button, a'));
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
         }, { passive: true });
 
         slideContainer.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        }, { passive: true });
+            if (ignoreSwipe) return;
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffX = touchEndX - touchStartX;
+            const diffY = touchEndY - touchStartY;
 
-        function handleSwipe() {
-            const swipeThreshold = 50;
-            if (touchEndX < touchStartX - swipeThreshold) {
-                nextSlide();
+            // Only trigger horizontal swipe if horizontal movement clearly exceeds vertical scroll
+            if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX < 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
             }
-            if (touchEndX > touchStartX + swipeThreshold) {
-                prevSlide();
-            }
-        }
+        }, { passive: true });
 
         // Initialize first slide
         renderSlide(0);
